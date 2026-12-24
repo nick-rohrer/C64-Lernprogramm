@@ -1,6 +1,6 @@
 #RetroDevStudio.MetaData.BASIC:2049,BASIC V2,uppercase,10,10
 # ***************************************************
-# ***              LERNPROGRAMM                   ***
+# ***            C64 LERNPROGRAMM                 ***
 # *** AN EARLY LEARNING PROGRAM FOR THE C64       ***
 # *** MODULE: LANGUAGE                            ***
 # *** DEVELOPED BY: NICK ROHRER                   ***

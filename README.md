@@ -1,5 +1,3 @@
-An educational program for young children, written in BASIC V2 for the Commodore 64.
-
 # C64 LERNPROGRAMM
 
 <p align="center">
@@ -23,7 +21,7 @@ This software was developed to support early learning in basic mathematics and t
 
 I originally wrote this program for my young daughter. This public version is a slightly modified release in which I removed some personal feedback messages containing her name. Apart from these changes, the public version is identical to the original version I created for her.
 
-I started developing the program directly on a C64 Ultimate. Later, as the program grew larger and more complex, I moved development to a Windows PC using C64 Studio. I also used DirMaster to create and manage the D64 disk images.
+I started developing the program directly on a C64 Ultimate. Later, as the program grew larger and more complex, I moved development to a Windows PC using C64 Studio. I kept the original Commodore 64 BASIC V2 syntax throughout the project. C64 Studio's include directives and comments are used for source code organization and documentation; they are not part of the compiled PRG files. This also helps keep the resulting programs as small as possible. I also used DirMaster to create and manage the D64 disk images.
 
 ## Requirements
 
@@ -39,7 +37,7 @@ If you build the program yourself, the following PRG files must be added to a D6
 - `MATH.prg`
 - `LANGUAGE.prg`
 
-You also need to generate the REL files containing the vocabulary used by the language module.
+You also need to generate the REL files containing the vocabulary used by the `LANGUAGE` module.
 
 The easiest way to do this is by using the three small generator programs:
 
@@ -53,17 +51,17 @@ Once the REL files have been generated, the generator programs can be removed fr
 
 ## How the Program Works
 
-The program consists of three separate PRG files (modules): `START.prg`, `MATH.prg` and `LANGUAGE.prg`. Since the LANGUAGE module contains exercises specifically designed for learning German, the entire user interface is in German.
+The program consists of three separate PRG files (modules): `START.prg`, `MATH.prg` and `LANGUAGE.prg`. Since the `LANGUAGE` module contains exercises specifically designed for learning German, the entire user interface is in German.
 
 The source code is organized into three main modules, separate data generator programs and multiple include files. This structure keeps the individual modules organized and maintainable. Shared routines and functionality are separated into include files and included where needed. The include files are not separate runtime modules and are not intended to be built individually.
 
-The `START.prg` module acts as the program's entry point. It prepares the C64 environment for the other two modules. For example, the character set is copied to RAM, and certain characters (such as the German umlauts ä, ö and ü) are replaced with custom characters.
+The `START` module acts as the program's entry point. It prepares the C64 environment for the other two modules. For example, the character set is copied to RAM, and certain characters (such as the German umlauts ä, ö and ü) are replaced with custom characters.
 
-If either of the other modules is started directly, the program automatically switches to the START module first.
+If either of the other modules is started directly, the program automatically switches to the `START` module first.
 
 ### Program Settings
 
-The START module also provides a settings menu where various program options can be configured. These include the operand and result limits for the mathematics exercises, as well as options for timing, acceleration and score saving.
+The `START` module also provides a settings menu where various program options can be configured. These include the operand and result limits for the mathematics exercises, as well as options for timing, acceleration and score saving.
 
 The setting **"Beschleunigung ausgleichen"** is intended for use with warp mode. It ensures that the selected acceleration factor is taken into account when calculating the time spent in each exercise mode.
 
@@ -73,7 +71,7 @@ Neither of these settings needs to be enabled when using a SuperCPU or the C64 U
 
 ### Mathematics
 
-The `MATH.prg` module contains the mathematics exercises.
+The `MATH` module contains the mathematics exercises.
 
 Each equation consists of two operands. The program ensures that all results are non-negative integers, preventing negative and fractional results.
 
@@ -81,7 +79,7 @@ There is a separate mode for each of the four basic arithmetic operations (addit
 
 ### German Language
 
-The `LANGUAGE.prg` module contains various exercises involving nouns, adjectives and verbs.
+The `LANGUAGE` module contains various exercises involving nouns, adjectives and verbs.
 
 Each word category contains 115 entries, from which the program randomly selects words. The user only needs to read the displayed words and select the correct answer. No writing skills are required.
 
@@ -111,7 +109,7 @@ Since the entire program is written in BASIC, it can also run on original C64 ha
 
 The program was specifically designed for more modern C64 environments, such as the C64 Ultimate with its CPU boost mode, and the VICE emulator with its SuperCPU emulation. I therefore strongly recommend running the program in an accelerated C64 environment.
 
-Several settings are available through the START module's settings menu to accommodate different acceleration methods.
+Several settings are available through the `START` module's settings menu to accommodate different acceleration methods.
 
 The simplest approach is to use a SuperCPU or the C64 Ultimate's CPU boost mode. These methods accelerate execution without interfering with the C64's internal BASIC timing.
 
@@ -129,11 +127,11 @@ The *SuperCPU Detect* setting can be either enabled or disabled; the program sho
 
 ## Building the project
 
-The project consists of several PRG modules, as well as SEQ and REL data files. The START module acts as the main entry point and prepares the C64 environment before the other modules are loaded.
+The project consists of several PRG modules, as well as SEQ and REL data files. The `START` module acts as the main entry point and prepares the C64 environment before the other modules are loaded.
 
 After compilation, the post-build steps update the D64 disk image using VICE's `c1541` utility. This disk image is also used as the runtime environment.
 
-For development, I configured VICE separately using its startup parameters to automatically boot the START module from the D64 image in the build directory. This allows me to test the complete program with all required modules and data files available.
+For development, I configured VICE separately using its startup parameters to automatically boot the `START` module from the D64 image in the build directory. This allows me to test the complete program with all required modules and data files available.
 
 C64 Studio's built-in emulator launch functionality is not used in this setup, since the program is designed to run from the complete disk image rather than from individual PRG files.
 
